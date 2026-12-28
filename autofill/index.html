@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>网申秒填 · 免费开源的简历导入与网申自动填写插件</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #0f172a;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 38%, #ffffff 100%);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 72px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 48px;
+    }
+    .brand { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: #dcfce7; color: #166534;
+    }
+    .hero { text-align: center; padding: 12px 0 42px; }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px); font-weight: 800; line-height: 1.25;
+      letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .hero h1 span { color: #2563eb; }
+    .hero p {
+      font-size: 16px; color: #475569; max-width: 640px; margin: 0 auto 28px;
+    }
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; text-decoration: none;
+      font-size: 15px; font-weight: 700; transition: all 0.2s;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+    .btn.primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn.secondary {
+      background: #fff; color: #1e293b; border: 1px solid #cbd5e1;
+    }
+    .btn.secondary:hover { background: #f8fafc; }
+    .trust {
+      margin-top: 16px; font-size: 13px; color: #64748b;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin: 36px 0 48px;
+    }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .card-icon { font-size: 26px; margin-bottom: 10px; }
+    .card h3 { font-size: 16px; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; color: #475569; }
+    .section-title { font-size: 22px; font-weight: 800; margin-bottom: 18px; }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin-bottom: 48px;
+    }
+    .step {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px;
+    }
+    .step-num {
+      display: inline-flex; width: 28px; height: 28px; border-radius: 999px;
+      background: #2563eb; color: #fff; font-weight: 700; font-size: 13px;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .step h4 { font-size: 15px; margin-bottom: 6px; }
+    .step p { font-size: 13px; color: #475569; }
+    .sites {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 22px;
+      margin-bottom: 42px;
+    }
+    .site-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .site-tag {
+      padding: 5px 12px; border-radius: 999px; background: #eff6ff; color: #1d4ed8;
+      font-size: 12.5px; font-weight: 600;
+    }
+    .faq details {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 14px 18px; margin-bottom: 10px;
+    }
+    .faq summary { font-weight: 700; cursor: pointer; font-size: 14.5px; }
+    .faq p { margin-top: 8px; font-size: 13.5px; color: #475569; }
+    footer {
+      text-align: center; margin-top: 48px; padding-top: 24px;
+      border-top: 1px solid #e2e8f0; font-size: 13px; color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">⚡ 网申秒填</div>
+      <span class="badge">免费 · 离线存储 · 保护隐私</span>
+    </nav>
+
+    <section class="hero">
+      <h1>导入一次简历，<br /><span>所有网申表一键自动填</span></h1>
+      <p>
+        专为校招/实习求职者打造的 Edge / Chrome 浏览器扩展。支持 PDF / Word 简历本地解析，缺项补填一次即可永久记住，告别重复复制粘贴。
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="网申秒填_通用版_v2.2.zip" download>⬇️ 下载插件压缩包（v2.2 · Edge / Chrome）</a>
+        <a class="btn secondary" href="#install">📖 查看 30 秒安装教程</a>
+      </div>
+      <div class="trust">🔒 零账号注册 · 所有简历与身份证信息仅存在你自己的浏览器本机，绝不上传服务器</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-icon">📄</div>
+        <h3>PDF / Word 自动解析</h3>
+        <p>上传你的 .pdf / .docx 简历（或直接粘贴文字），内置本地离线解析器自动提取基础信息、教育/实习/项目/荣誉与语言，也支持自配 DeepSeek 等 API Key 深度解析。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <h3>缺项填一次，以后全自动</h3>
+        <p>遇到简历里没写的新问题（如期望薪资、政治面貌、导师姓名、家庭住址），在扩展里或网申页填完点一下「记住本次补填」，下次投别的公司直接自动填！</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗂️</div>
+        <h3>多版本简历一键切换</h3>
+        <p>投运营用运营版、投产品用产品版、投出海用出海版。弹窗下拉一键切换，自动填入对应版本的个人总结、项目经历与作品集链接。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📎</div>
+        <h3>全主流框架 & 简历附件上传</h3>
+        <p>支持多段经历按序自动填充，适配腾讯（Element UI / TDesign）、米哈游（Ant Design v5）、字节（Semi / Arco）、北森、Moka 等下拉与日期控件，一键传入证件照与 PDF/Word 附件。</p>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2 class="section-title">30 秒上手流程</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>下载并解压</h4>
+          <p>点击上方按钮下载压缩包，解压到电脑任意固定目录（安装后不要删除该目录）。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>加载到浏览器</h4>
+          <p>打开 <code>edge://extensions/</code> 或 <code>chrome://extensions/</code>，开启「开发人员模式」→ 点「加载解压缩的扩展」选择解压后的文件夹。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>导入简历并补齐</h4>
+          <p>安装后会自动打开「导入简历」页。拖入你的 PDF/Word 简历一键解析，按黄色提示补全政治面貌/排名等网申常填项。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>网申一键填 & 边投边记</h4>
+          <p>打开任意大厂网申页点左下角「⚡ 网申秒填」即可填表；如有剩余新字段，手动补完点「🧠 记住我刚补填的新字段」，越用越省事！</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sites">
+      <h2 class="section-title" style="margin-bottom:6px;">支持的主流网申系统</h2>
+      <p style="font-size:13.5px;color:#64748b;">深度适配 Ant Design 校招表单，并支持全网任意招聘网站的通用语义智能匹配：</p>
+      <div class="site-tags">
+        <span class="site-tag">京东校招（深度适配）</span>
+        <span class="site-tag">字节跳动</span>
+        <span class="site-tag">阿里 / 淘天 / 蚂蚁</span>
+        <span class="site-tag">腾讯校招</span>
+        <span class="site-tag">米哈游</span>
+        <span class="site-tag">北森（zhiye）</span>
+        <span class="site-tag">Moka</span>
+        <span class="site-tag">大易（hotjob）</span>
+        <span class="site-tag">飞书招聘</span>
+        <span class="site-tag">美团 / 拼多多 / 网易 / 雷火</span>
+        <span class="site-tag">小红书 / B 站 / 华为 / 百度 / 携程 / SHEIN</span>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2 class="section-title">常见问题</h2>
+      <details open>
+        <summary>我的简历、手机号、身份证信息安全吗？</summary>
+        <p>完全安全。本插件没有任何后端服务器，也不会收集任何用户数据。你导入的简历、证件照和记忆字段全部只存在你自己电脑浏览器的 <code>chrome.storage.local</code> 里，随时可导出 JSON 备份或一键清空。</p>
+      </details>
+      <details>
+        <summary>一定要配置 AI API Key 才能用吗？</summary>
+        <p>完全不需要！内置的「免费本地一键解析」纯离线就能自动提取大部分常见中英文简历字段。只有当你希望更精细地切分复杂排版简历时，才可选填自己的 DeepSeek / Kimi / 通义千问等 API Key。</p>
+      </details>
+      <details>
+        <summary>遇到特别冷门的网站也能用吗？</summary>
+        <p>可以。点击浏览器右上角插件图标即可在任意网页上执行通用字段匹配；如果某网站字段名称特殊，你只需手填一次再点「🧠 记住我刚补填的新字段」，下次再投同类表单就能直接自动填上。</p>
+      </details>
+    </section>
+
+    <footer>
+      网申秒填 v2.2 · Made for every job seeker · <a href="privacy.html" style="color:#2563eb;text-decoration:none;">隐私政策</a>
+    </footer>
+  </div>
+</body>
+</html>
